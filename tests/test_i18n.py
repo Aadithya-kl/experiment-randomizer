@@ -39,6 +39,10 @@ def test_every_string_formats_with_its_own_placeholders():
         ("", "es_AR.UTF-8", "es"),
         ("", "", "en"),
         ("fr", "", "en"),
+        ("", "es-MX", "es"),
+        ("", "pt.UTF-8", "pt"),
+        ("", "esperanto", "en"),
+        ("", "ptx_XX.UTF-8", "en"),
     ],
 )
 def test_default_language_follows_the_override_then_the_locale(
