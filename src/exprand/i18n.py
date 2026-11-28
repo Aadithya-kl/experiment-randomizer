@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import locale
 import os
+import re
 
 __all__ = ["LANGUAGES", "STRINGS", "default_language", "t"]
 
@@ -102,7 +103,8 @@ def default_language() -> str:
         name = locale.getlocale()[0] or os.environ.get("LANG", "")
     except ValueError:  # pragma: no cover - a locale string the platform cannot parse
         name = os.environ.get("LANG", "")
-    return next((code for code in LANGUAGES if name.lower().startswith(code)), "en")
+    language = re.split(r"[_.@-]", name, maxsplit=1)[0].lower()
+    return language if language in LANGUAGES else "en"
 
 
 def t(language: str, key: str, **values: object) -> str:
